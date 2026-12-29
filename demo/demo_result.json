@@ -134,7 +134,61 @@
         "combo_youth": "/api/v1/assets/scan_de00000000000001/studio_after_combo_youth.webp"
       },
       "width": 640,
-      "height": 820
+      "height": 820,
+      "anchors_2d": {
+        "forehead_brow": {
+          "x": 0.4961,
+          "y": 0.3303
+        },
+        "forehead": {
+          "x": 0.4961,
+          "y": 0.3303
+        },
+        "thirds": {
+          "x": 0.4961,
+          "y": 0.3303
+        },
+        "midface_cheek": {
+          "x": 0.3966,
+          "y": 0.4761
+        },
+        "midface": {
+          "x": 0.3966,
+          "y": 0.4761
+        },
+        "cheekbones": {
+          "x": 0.3966,
+          "y": 0.4761
+        },
+        "jawline": {
+          "x": 0.5918,
+          "y": 0.586
+        },
+        "contour": {
+          "x": 0.5918,
+          "y": 0.586
+        },
+        "lower_symmetry": {
+          "x": 0.3927,
+          "y": 0.586
+        },
+        "symmetry": {
+          "x": 0.3927,
+          "y": 0.586
+        },
+        "eyes": {
+          "x": 0.5715,
+          "y": 0.4388
+        },
+        "skin": {
+          "x": 0.5841,
+          "y": 0.4626
+        },
+        "smile": {
+          "x": 0.4715,
+          "y": 0.569
+        }
+      }
     }
   },
   "cta": {
