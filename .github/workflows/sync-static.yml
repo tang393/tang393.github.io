@@ -1,6 +1,18 @@
-name: Sync compiled static frontend from Modal
+name: Sync compiled static frontend from Modal (version gated)
 on:
   workflow_dispatch:
+    inputs:
+      expected_release:
+        description: "Required release identifier"
+        required: true
+        type: string
+      expected_index_sha256:
+        description: "SHA-256 of the approved local frontend/dist/index.html"
+        required: true
+        type: string
+concurrency:
+  group: publish-static-frontend
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -8,11 +20,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Verify approved Modal release before changing files
+        env:
+          EXPECTED_RELEASE: ${{ inputs.expected_release }}
+          EXPECTED_INDEX_SHA256: ${{ inputs.expected_index_sha256 }}
+        run: |
+          set -euo pipefail
+          M=https://aaron-78875--gnm-v9.us-east.modal.run
+          curl -fsSL "$M/health" -o /tmp/health.json
+          curl -fsSL "$M/index.html" -o /tmp/index.html
+          python3 - <<'PY'
+          import os, json, hashlib
+          health=json.load(open("/tmp/health.json"))
+          assert health.get("status")=="ok", health
+          assert health.get("studio_engine")==os.environ["EXPECTED_RELEASE"], health
+          actual=hashlib.sha256(open("/tmp/index.html","rb").read()).hexdigest()
+          assert actual==os.environ["EXPECTED_INDEX_SHA256"], (actual, os.environ["EXPECTED_INDEX_SHA256"])
+          PY
       - name: Download compiled static dist (public static files only)
         run: |
           set -euo pipefail
           M=https://aaron-78875--gnm-v9.us-east.modal.run
-          rm -rf assets
           mkdir -p assets
           curl -fsSL "$M/index.html" -o index.html
           ASSETS=$(grep -oE 'assets/[A-Za-z0-9._-]+\.(js|css)' index.html | sort -u)
@@ -47,6 +75,7 @@ jobs:
             mkdir -p "$(dirname "$f")"
             curl -fsSL "$M/$f" -o "$f"
           done
+          diff -q index.html /tmp/index.html
           touch .nojekyll
           find . -path ./.git -prune -o -type f -print | sort
       - name: Commit static files
@@ -54,5 +83,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || git commit -m "Sync Wave 12 v10 compiled static frontend (Option C 2.5D/3D Studio)"
+          git diff --cached --quiet || git commit -m "Sync verified compiled static frontend"
           git push
