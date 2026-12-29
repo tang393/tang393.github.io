@@ -12,12 +12,11 @@ jobs:
         run: |
           set -euo pipefail
           M=https://aaron-78875--gnm-v9.us-east.modal.run
-          FILES="
-          index.html
-          assets/index-BZOEAsHC.css
-          assets/index-BypsGjY6.js
-          assets/mediapipe-B7aBR7fJ.js
-          assets/three-CTYzkesX.js
+          rm -rf assets
+          mkdir -p assets
+          curl -fsSL "$M/index.html" -o index.html
+          ASSETS=$(grep -oE 'assets/[A-Za-z0-9._-]+\.(js|css)' index.html | sort -u)
+          STATIC_FILES="
           demo/demo_result.json
           demo/scan_de00000000000001/fallback_2d.webp
           demo/scan_de00000000000001/head.glb
@@ -36,7 +35,7 @@ jobs:
           mediapipe/wasm/vision_wasm_nosimd_internal.js
           mediapipe/wasm/vision_wasm_nosimd_internal.wasm
           "
-          for f in $FILES; do
+          for f in $ASSETS $STATIC_FILES; do
             mkdir -p "$(dirname "$f")"
             curl -fsSL "$M/$f" -o "$f"
           done
@@ -47,5 +46,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || git commit -m "Sync compiled static frontend (dist only)"
+          git diff --cached --quiet || git commit -m "Sync Wave 10 compiled static frontend (dist only)"
           git push
