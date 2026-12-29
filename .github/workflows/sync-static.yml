@@ -23,6 +23,14 @@ jobs:
           demo/scan_de00000000000001/head_textured.glb
           demo/scan_de00000000000001/morph_deltas.bin
           demo/scan_de00000000000001/skin_heatmap.webp
+          demo/scan_de00000000000001/studio_before.webp
+          demo/scan_de00000000000001/studio_depth.webp
+          demo/scan_de00000000000001/studio_after_sofwave.webp
+          demo/scan_de00000000000001/studio_after_thermage.webp
+          demo/scan_de00000000000001/studio_after_botox.webp
+          demo/scan_de00000000000001/studio_after_filler.webp
+          demo/scan_de00000000000001/studio_after_combo_vface.webp
+          demo/scan_de00000000000001/studio_after_combo_youth.webp
           draco/draco_decoder.js
           draco/draco_decoder.wasm
           draco/draco_encoder.js
@@ -46,5 +54,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || git commit -m "Sync Wave 10 compiled static frontend (dist only)"
+          git diff --cached --quiet || git commit -m "Sync Wave 12 v10 compiled static frontend (Option C 2.5D/3D Studio)"
           git push
