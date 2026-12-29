@@ -1,0 +1,268 @@
+{
+  "job_id": "scan_de00000000000001",
+  "tenant_id": "hr07_hcm",
+  "obs_code": "HR07-DEMO-3D",
+  "status": "ready",
+  "mode": "multiview_textured",
+  "unlocked": true,
+  "locale": "zh-TW",
+  "inference_backend": "local_glr_gnm_cpu_multiview_v2",
+  "processing_ms": 11235,
+  "created_at": "2026-12-29T17:39:03+08:00",
+  "expires_at": "2099-12-31T23:59:59+00:00",
+  "raw_photo_deleted": true,
+  "privacy": {
+    "raw_photos": "held in memory only, never written to disk, released right after the texture bake",
+    "derived_texture": "face texture embedded in head_textured.glb, deleted with the scan after ttl_hours",
+    "ttl_hours": 24
+  },
+  "quality_flags": {
+    "beauty_filter_suspected": false,
+    "strong_side_light": false,
+    "low_confidence_regions": [],
+    "parser_backend": "bisenet_onnx",
+    "glr_reproj_err_px": 2.64,
+    "occlusal_confidence": "medium",
+    "yaw_deg": -13.58,
+    "lighting_unevenness": 0.208,
+    "retake_recommended": false
+  },
+  "multiview": {
+    "per_view_yaw_deg": {
+      "front": -13.58,
+      "left": 72.5,
+      "right": -54.21
+    },
+    "per_view_pitch_deg": {
+      "front": -7.49,
+      "left": -4.52,
+      "right": -6.37
+    },
+    "per_view_reproj_err_px": {
+      "front": 2.64,
+      "left": 2.227,
+      "right": 2.858
+    },
+    "views_reordered": true,
+    "warnings": [
+      "views_reordered"
+    ],
+    "coverage": {
+      "whole_atlas_legacy": 0.4261,
+      "face": 0.9033,
+      "head_above_chin": 0.5557,
+      "hair_scalp": 0.6192
+    },
+    "hair_offset_mm": {
+      "known_vertices": 746,
+      "median_mm": 8.7,
+      "p90_mm": 16.3,
+      "max_mm": 26.4
+    },
+    "engine_total_s": 8.328
+  },
+  "scores": {
+    "overall": 82,
+    "contour": 84,
+    "mid_lower_support": 81,
+    "dental_smile": 81,
+    "skin_surface": 80,
+    "ranges": {
+      "overall": "79–85",
+      "contour": "81–87",
+      "mid_lower_support": "78–84",
+      "dental_smile": "78–84",
+      "skin_surface": "77–83"
+    }
+  },
+  "geometry": {
+    "vertex_count": 17821,
+    "d_eye_mm": 65.25,
+    "s_contour": 76.69,
+    "d_sym": 0.0042,
+    "r_jaw": 0.0346,
+    "kappa_std": 1.3559,
+    "h_lower_ratio": 0.3671,
+    "nasolabial_curvature_h": 0.2968,
+    "mouth_corner_curvature_h": 0.1488,
+    "theta_cant_deg": 1.59,
+    "w_arch_mouth_ratio": 1.1,
+    "lip_incisor_gap_norm": 0.0044,
+    "expression_delta": null
+  },
+  "skin": {
+    "raw_score": 62.0,
+    "calibrated_score": 80,
+    "e_micro": 48.31,
+    "s_edge": 1.051,
+    "tile_spread": 8.418,
+    "spot_contrast": 1.647,
+    "b_shift_applied": -6.993,
+    "skin_mask_ratio": 0.2296
+  },
+  "copy": {
+    "banner_notice": "3D 外觀比例互動體驗報告｜僅供美學比例參考與溝通輔助，非醫療檢查工具。",
+    "highlight": {
+      "dimension": "contour",
+      "title": "輪廓流暢度表現亮眼",
+      "detail": "3D 中性結構顯示左右下顎緣線條銜接自然、對稱平衡度良好，是整體比例的視覺優勢。"
+    },
+    "discussion_points": [],
+    "cross_discipline_point": {
+      "title": "外觀輪廓 × 微笑牙弓跨科參考",
+      "detail": "中下臉比例與牙弓支撐息息相關；若想同時了解微笑弧度與露齒比例，建議加拍微笑與發「e」音兩張照片，或與 HR07 顧問及合作牙科美學窗口一同交流。"
+    },
+    "beauty_filter_note": null,
+    "dental_upgrade_prompt": "3D 牙弓為模型示意，加拍 2 張照片（自然微笑＋露齒發「e」音）即可解鎖動態表情對比（初步外觀觀察，實際牙況與比例需於現場確認）。"
+  },
+  "assets": {
+    "glb_url": "/api/v1/assets/scan_de00000000000001/head.glb",
+    "glb_bytes": 243916,
+    "textured_glb_url": "/api/v1/assets/scan_de00000000000001/head_textured.glb",
+    "textured_glb_bytes": 815004,
+    "heatmap_webp_url": "/api/v1/assets/scan_de00000000000001/skin_heatmap.webp",
+    "fallback_2d_webp_url": "/api/v1/assets/scan_de00000000000001/fallback_2d.webp"
+  },
+  "cta": {
+    "primary_channel": "line",
+    "redirect_url": "https://lin.ee/uSNh7Ch",
+    "prefill_message": "您好，我剛完成 HR07 Beauty Clinic 3D 外觀比例互動體驗，觀察碼：OBS-HR07-U2G6，想進一步向顧問了解適合的保養方向。",
+    "show_dental_upgrade_card": true
+  },
+  "recommendations": [
+    {
+      "id": "hr07_phoenix",
+      "preset_key": "phoenix",
+      "name_zh": "鳳凰電波 緊實拉提保養",
+      "name_vi": "Thermage FLX Săn Chắc Nâng Đỡ",
+      "badge_zh": "中下臉支撐推薦",
+      "badge_vi": "Gợi ý nâng đỡ giữa-dưới mặt",
+      "tag_zh": "原廠認證・單次有感保養",
+      "tag_vi": "Thiết bị chính hãng · Chăm sóc chuyên sâu",
+      "reason_zh": "針對 3D 中下臉支撐度與法令區域曲率，可與顧問討論全臉緊實熱能保養，強化下顎線條與膚質彈性。",
+      "reason_vi": "Dựa trên độ nâng đỡ tầng mặt giữa-dưới và độ cong rãnh cười 3D, bạn có thể trao đổi chuyên viên về liệu trình săn chắc và đàn hồi da.",
+      "metric_highlight_zh": "中下臉支撐 81 · 膚表均勻度 80",
+      "metric_highlight_vi": "Nâng đỡ 3D 81 · Độ đều bề mặt 80"
+    },
+    {
+      "id": "hr07_sofwave",
+      "preset_key": "sofwave",
+      "name_zh": "索夫波 Sofwave 超音波緊緻",
+      "name_vi": "Sofwave Nâng Cơ Siêu Âm",
+      "badge_zh": "輪廓緊緻首選",
+      "badge_vi": "Gợi ý săn chắc đường nét",
+      "tag_zh": "非侵入・無修復期",
+      "tag_vi": "Không xâm lấn · Không nghỉ dưỡng",
+      "reason_zh": "3D 下顎線與眉眼輪廓分析顯示，適合以原廠超音波能量針對中下臉線條與眉周支撐進行緊緻保養，讓輪廓更俐落立體。",
+      "reason_vi": "Phân tích đường viền hàm 3D cho thấy phù hợp chăm sóc săn chắc vùng cung mày và đường nét nửa mặt dưới bằng công nghệ siêu âm chính hãng.",
+      "metric_highlight_zh": "3D 輪廓分 84 · 下臉比例 0.37",
+      "metric_highlight_vi": "Đường nét 3D 84 · Tỷ lệ tầng dưới 0.37"
+    }
+  ],
+  "video_selection": {
+    "decoder": "opencv",
+    "sampled_frames": 18,
+    "valid_face_frames": 18,
+    "yaw_span_deg": 121.0,
+    "extract_ms": 513,
+    "selected": {
+      "front": {
+        "idx": 63,
+        "t": 2.625,
+        "yaw": -14.98,
+        "pitch": -13.71,
+        "sharpness": 10.3
+      },
+      "side_a": {
+        "idx": 105,
+        "t": 4.375,
+        "yaw": -55.95,
+        "pitch": -14.76,
+        "sharpness": 9.7
+      },
+      "side_b": {
+        "idx": 49,
+        "t": 2.042,
+        "yaw": 65.0,
+        "pitch": -11.5,
+        "sharpness": 8.3
+      }
+    },
+    "warnings": []
+  },
+  "is_demo": true,
+  "hotspots": [
+    {
+      "id": "symmetry",
+      "region": "lower_symmetry",
+      "label_zh": "左右對稱度",
+      "label_vi": "Độ cân đối trái–phải",
+      "score": 98.9,
+      "ai_label_zh": "AI 輪廓參考",
+      "ai_label_vi": "Tham khảo đường nét AI",
+      "status": "highlight",
+      "insight_zh": "正面左右對稱參考達 98.9%，五官中軸平衡感相當出色，視覺比例自然耐看。",
+      "insight_vi": "Độ cân đối trái–phải tham khảo AI đạt 98.9%, trục gương mặt hài hòa và tự nhiên.",
+      "recommended_treatment_id": "botox",
+      "anchor": {
+        "nx": -0.24,
+        "ny": -0.34,
+        "nz": 0.56
+      }
+    },
+    {
+      "id": "thirds",
+      "region": "forehead_brow",
+      "label_zh": "三庭比例",
+      "label_vi": "Tỷ lệ tam đình",
+      "score": 91.7,
+      "ai_label_zh": "AI 輪廓參考",
+      "ai_label_vi": "Tham khảo đường nét AI",
+      "status": "highlight",
+      "insight_zh": "上中下三庭比例參考 91.7 分，眉眼與中臉分布均衡，整體氣質立體清爽。",
+      "insight_vi": "Tỷ lệ tam đình tham khảo AI đạt 91.7 điểm, bố cục trán–mắt–cằm hài hòa thanh thoát.",
+      "recommended_treatment_id": "sofwave",
+      "anchor": {
+        "nx": 0.0,
+        "ny": 0.36,
+        "nz": 0.64
+      }
+    },
+    {
+      "id": "jawline",
+      "region": "jawline",
+      "label_zh": "下顎線清晰度",
+      "label_vi": "Độ sắc nét đường viền hàm",
+      "score": 82.8,
+      "ai_label_zh": "AI 輪廓參考",
+      "ai_label_vi": "Tham khảo đường nét AI",
+      "status": "enhance",
+      "insight_zh": "下顎線清晰度參考 82.8 分，可點下方在 3D 預覽索夫波緊緻收線的清爽變化。",
+      "insight_vi": "Độ sắc nét viền hàm tham khảo AI 82.8 điểm, chạm để xem trước mô phỏng Sofwave săn chắc viền hàm 3D.",
+      "recommended_treatment_id": "sofwave",
+      "anchor": {
+        "nx": 0.38,
+        "ny": -0.34,
+        "nz": 0.36
+      }
+    },
+    {
+      "id": "midface",
+      "region": "midface_cheek",
+      "label_zh": "蘋果肌與法令區飽滿度",
+      "label_vi": "Độ đầy gò má & rãnh cười",
+      "score": 78.6,
+      "ai_label_zh": "AI 輪廓參考",
+      "ai_label_vi": "Tham khảo đường nét AI",
+      "status": "enhance",
+      "insight_zh": "蘋果肌與法令區飽滿參考 78.6 分，可在 3D 預覽柔順填補與中臉支撐後的澎潤光感。",
+      "insight_vi": "Độ đầy gò má & rãnh cười tham khảo AI 78.6 điểm, xem trước mô phỏng 3D tăng độ mềm mại vùng mặt giữa.",
+      "recommended_treatment_id": "filler",
+      "anchor": {
+        "nx": -0.3,
+        "ny": -0.02,
+        "nz": 0.62
+      }
+    }
+  ]
+}
