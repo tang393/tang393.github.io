@@ -121,7 +121,21 @@
     "textured_glb_url": "/api/v1/assets/scan_de00000000000001/head_textured.glb",
     "textured_glb_bytes": 815004,
     "heatmap_webp_url": "/api/v1/assets/scan_de00000000000001/skin_heatmap.webp",
-    "fallback_2d_webp_url": "/api/v1/assets/scan_de00000000000001/fallback_2d.webp"
+    "fallback_2d_webp_url": "/api/v1/assets/scan_de00000000000001/fallback_2d.webp",
+    "studio": {
+      "before_url": "/api/v1/assets/scan_de00000000000001/studio_before.webp",
+      "depth_url": "/api/v1/assets/scan_de00000000000001/studio_depth.webp",
+      "after_urls": {
+        "sofwave": "/api/v1/assets/scan_de00000000000001/studio_after_sofwave.webp",
+        "thermage": "/api/v1/assets/scan_de00000000000001/studio_after_thermage.webp",
+        "botox": "/api/v1/assets/scan_de00000000000001/studio_after_botox.webp",
+        "filler": "/api/v1/assets/scan_de00000000000001/studio_after_filler.webp",
+        "combo_vface": "/api/v1/assets/scan_de00000000000001/studio_after_combo_vface.webp",
+        "combo_youth": "/api/v1/assets/scan_de00000000000001/studio_after_combo_youth.webp"
+      },
+      "width": 640,
+      "height": 820
+    }
   },
   "cta": {
     "primary_channel": "line",
