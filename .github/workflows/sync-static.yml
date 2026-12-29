@@ -1,0 +1,51 @@
+name: Sync compiled static frontend from Modal
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download compiled static dist (public static files only)
+        run: |
+          set -euo pipefail
+          M=https://aaron-78875--gnm-v9.us-east.modal.run
+          FILES="
+          index.html
+          assets/index-BZOEAsHC.css
+          assets/index-BypsGjY6.js
+          assets/mediapipe-B7aBR7fJ.js
+          assets/three-CTYzkesX.js
+          demo/demo_result.json
+          demo/scan_de00000000000001/fallback_2d.webp
+          demo/scan_de00000000000001/head.glb
+          demo/scan_de00000000000001/head_textured.glb
+          demo/scan_de00000000000001/morph_deltas.bin
+          demo/scan_de00000000000001/skin_heatmap.webp
+          draco/draco_decoder.js
+          draco/draco_decoder.wasm
+          draco/draco_encoder.js
+          draco/draco_wasm_wrapper.js
+          mediapipe/face_landmarker.task
+          mediapipe/wasm/vision_wasm_internal.js
+          mediapipe/wasm/vision_wasm_internal.wasm
+          mediapipe/wasm/vision_wasm_module_internal.js
+          mediapipe/wasm/vision_wasm_module_internal.wasm
+          mediapipe/wasm/vision_wasm_nosimd_internal.js
+          mediapipe/wasm/vision_wasm_nosimd_internal.wasm
+          "
+          for f in $FILES; do
+            mkdir -p "$(dirname "$f")"
+            curl -fsSL "$M/$f" -o "$f"
+          done
+          touch .nojekyll
+          find . -path ./.git -prune -o -type f -print | sort
+      - name: Commit static files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Sync compiled static frontend (dist only)"
+          git push
